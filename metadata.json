@@ -1,0 +1,6 @@
+{
+  "name": "nearfa | نيرفا",
+  "description": "منصة وتطبيق نيرفا (nearfa) لتعلّم اللغات بذكاء عبر مسارات تعليمية متدرجة، قصص تفاعلية، وبودكاست يومي. Learn languages smartly with structured paths, interactive stories, and podcasts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

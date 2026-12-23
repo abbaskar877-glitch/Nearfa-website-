@@ -1,0 +1,9 @@
+{
+  "appName": "nearfa | نيرفا",
+  "version": "v1.2",
+  "releaseDate": "2026-12-23",
+  "releaseNoteAr": "تحسين تجربة الاستماع للبودكاست وسرعة فتح القصص التفاعلية.",
+  "androidApkUrl": "https://github.com/your-username/nearfa/releases/latest/download/nearfa.apk",
+  "iosPwaUrl": "https://nearfa.app/",
+  "canonicalUrl": "https://nearfa.app/"
+}

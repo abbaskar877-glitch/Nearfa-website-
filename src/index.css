@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-cream: #FAF6F0;
+  --color-cream-deep: #F5EFE6;
+  --color-beige: #EDE4D7;
+  --color-beige-strong: #E3D7C6;
+  --color-brown: #4A3525;
+  --color-brown-mid: #5C4033;
+  --color-brown-soft: #755846;
+  --color-ink: #342519;
+  --color-hairline: #DDD1C0;
+
+  --font-display: "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #FAF6F0;
+    color: #342519;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    background-color: #1E1916;
+    color: #E8DFD5;
+  }
+
+  body {
+    background-color: #FAF6F0;
+    color: #342519;
+    overflow-x: hidden;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  html.dark body {
+    background-color: #1E1916;
+    color: #E8DFD5;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #4A3525;
+    outline-offset: 2px;
+  }
+
+  html.dark :focus-visible {
+    outline-color: #D8B98E;
+  }
+}
+
+.shadow-warm-sm {
+  box-shadow: 0 2px 10px -2px rgba(74, 53, 37, 0.06), 0 1px 3px rgba(74, 53, 37, 0.04);
+}
+
+html.dark .shadow-warm-sm {
+  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+.shadow-warm-md {
+  box-shadow: 0 14px 34px -14px rgba(74, 53, 37, 0.14), 0 4px 12px -4px rgba(74, 53, 37, 0.06);
+}
+
+html.dark .shadow-warm-md {
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.58), 0 4px 14px -4px rgba(0, 0, 0, 0.36);
+}
+
+.shadow-warm-lg {
+  box-shadow: 0 24px 60px -18px rgba(52, 37, 25, 0.24);
+}
+
+html.dark .shadow-warm-lg {
+  box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.72);
+}
+
+/* Warm golden-brown animated shimmer border for feature highlight cards */
+@property --glow-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes warm-border-sweep {
+  from {
+    --glow-angle: 0deg;
+  }
+  to {
+    --glow-angle: 360deg;
+  }
+}
+
+.warm-glow-shell {
+  position: relative;
+  border-radius: 1.5625rem;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--glow-angle),
+    rgba(198, 159, 104, 0.28) 0deg,
+    rgba(227, 200, 154, 0.9) 70deg,
+    rgba(155, 114, 72, 0.45) 145deg,
+    rgba(250, 246, 240, 0.85) 215deg,
+    rgba(181, 138, 86, 0.4) 295deg,
+    rgba(198, 159, 104, 0.28) 360deg
+  );
+  box-shadow:
+    0 8px 28px -12px rgba(145, 106, 62, 0.28),
+    0 0 18px -6px rgba(208, 173, 122, 0.22);
+  animation: warm-border-sweep 9s linear infinite;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease;
+}
+
+.warm-glow-shell:hover {
+  box-shadow:
+    0 14px 36px -12px rgba(145, 106, 62, 0.38),
+    0 0 26px -4px rgba(212, 176, 122, 0.34);
+}
+
+html.dark .warm-glow-shell {
+  background: conic-gradient(
+    from var(--glow-angle),
+    rgba(168, 130, 84, 0.22) 0deg,
+    rgba(222, 187, 136, 0.72) 70deg,
+    rgba(116, 86, 58, 0.35) 145deg,
+    rgba(232, 223, 213, 0.48) 215deg,
+    rgba(160, 120, 76, 0.3) 295deg,
+    rgba(168, 130, 84, 0.22) 360deg
+  );
+  box-shadow:
+    0 10px 30px -12px rgba(0, 0, 0, 0.65),
+    0 0 22px -6px rgba(209, 172, 118, 0.2);
+}
+
+html.dark .warm-glow-shell:hover {
+  box-shadow:
+    0 16px 40px -12px rgba(0, 0, 0, 0.78),
+    0 0 28px -4px rgba(217, 180, 126, 0.28);
+}
+
+/* Smooth horizontal scrollbar hiding for mobile screenshot strip */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .warm-glow-shell {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
